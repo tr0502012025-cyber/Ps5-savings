@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Lleva el control de tu ahorro para tu PlayStation 5.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>PS5 Savings — Mi objetivo</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#263650;--muted:#91a0b8;--text:#f4f7ff;--blue:#4b8dff;--cyan:#48e0d0;--green:#42d69a;--red:#ff6b7a;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a3763 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:28px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#4b8dff,#48e0d0);display:grid;place-items:center;color:#07111e;font-size:22px;font-weight:900;box-shadow:0 8px 24px #4b8dff44}.brand h1{font-size:19px;letter-spacing:.12em;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #2e4b72;background:#132744;color:#a9caff;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#152b4b,#101a2c 65%,#102c38);border:1px solid #2b4668;border-radius:24px;padding:28px;box-shadow:var(--shadow);margin-bottom:18px}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff12;border-radius:50%;right:-70px;top:-110px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.hero-kicker{color:var(--cyan);font-size:11px;letter-spacing:.2em;font-weight:800}.hero h2{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:8px 0 18px}.hero h2 span{color:var(--cyan)}.hero-grid{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;position:relative;z-index:1}.big-amount{font-size:clamp(32px,6vw,52px);font-weight:850;letter-spacing:-.04em}.sub{color:var(--muted);font-size:13px}.goal-box{text-align:right}.goal-box strong{font-size:23px;display:block}.progress{height:12px;background:#07111f;border:1px solid #31445f;border-radius:99px;margin-top:22px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .35s}.progress-meta{display:flex;justify-content:space-between;color:#a9bad2;font-size:12px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat,.panel{background:linear-gradient(145deg,#141f33,#101827);border:1px solid var(--line);border-radius:18px;padding:18px}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:25px;font-weight:800;margin-top:5px}.stat .hint{font-size:11px;color:#71839e;margin-top:3px}.layout{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);gap:16px}.panel h3{font-size:16px;margin:0 0 4px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head p{color:var(--muted);font-size:12px;margin:3px 0 0}
+form{display:grid;gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;color:#b8c5d9;font-weight:650}.field input,.field textarea,.search{width:100%;background:#0b1321;border:1px solid #2b3d59;border-radius:11px;padding:11px 12px;color:var(--text);font:inherit;outline:none}.field input:focus,.field textarea:focus,.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4b8dff22}.field textarea{min-height:74px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,.file-label{border:0;border-radius:11px;padding:11px 14px;font:700 13px inherit;cursor:pointer;transition:.18s}.primary{background:linear-gradient(100deg,var(--blue),#4aabf4);color:#06101e;box-shadow:0 8px 22px #4b8dff30}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}.secondary,.file-label{background:#1a2940;color:#c7d8f0;border:1px solid #314866}.secondary:hover,.file-label:hover{background:#233854}.danger{background:#3a1d2a;color:#ff9ca8;border:1px solid #633044}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button,.actions .file-label{font-size:12px;padding:9px 11px}.tiny{font-size:11px;color:var(--muted);margin:0}.history-tools{display:flex;gap:8px;margin-bottom:12px}.search{flex:1;min-width:0;padding:9px 11px;font-size:13px}.list{display:grid;gap:9px;max-height:430px;overflow:auto;padding-right:3px}.entry{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#0d1625;border:1px solid #24344c;border-radius:13px;padding:12px}.entry-title{font-weight:700;font-size:13px}.entry-meta{font-size:11px;color:var(--muted);margin-top:3px}.entry-note{font-size:12px;color:#b8c7dc;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}.entry-amount{font-weight:800;color:var(--green);text-align:right}.entry-actions{display:flex;gap:5px;justify-content:flex-end;margin-top:7px}.entry-actions button{font-size:10px;padding:5px 8px}.empty{border:1px dashed #30425c;border-radius:13px;padding:26px 14px;text-align:center;color:var(--muted);font-size:13px}
+.chart-wrap{height:220px;position:relative}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:8px}.bottom{margin-top:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#7486a2;font-size:11px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e7fff6;color:#09251c;padding:10px 16px;border-radius:99px;font-weight:750;font-size:13px;box-shadow:var(--shadow);transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:760px){.wrap{padding:18px 13px 40px}.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat .value{font-size:20px}.hero{padding:21px}.hero-grid{grid-template-columns:1fr auto}.top{align-items:flex-start}.pill{font-size:10px}.bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.two{grid-template-columns:1fr}.goal-box strong{font-size:18px}.hero-grid{grid-template-columns:1fr}.goal-box{text-align:left}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">P</div><div><h1>PS5 <span style="color:#48e0d0">SAVINGS</span></h1><p>Un depósito más cerca de tu objetivo.</p></div></div>
+    <div class="pill">● OBJETIVO PERSONAL</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-kicker">TU PRÓXIMA GRAN PARTIDA COMIENZA AQUÍ</div>
+    <h2>El camino hacia tu <span>PlayStation 5</span></h2>
+    <div class="hero-grid">
+      <div><div class="big-amount" id="totalHero">$0.00</div><div class="sub">Ahorrado hasta ahora</div></div>
+      <div class="goal-box"><span class="sub">META TOTAL</span><strong id="goalHero">$500.00</strong><span class="sub" id="percentHero">0% completado</span></div>
+    </div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <div class="progress-meta"><span>INICIO</span><span id="remainingHero">Faltan $500.00</span><span>PS5 UNLOCKED</span></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="label">💰 TOTAL AHORRADO</div><div class="value" id="totalStat">$0.00</div><div class="hint">Todos tus depósitos</div></div>
+    <div class="stat"><div class="label">🎯 RESTANTE</div><div class="value" id="remainingStat">$500.00</div><div class="hint">Lo que falta para la meta</div></div>
+    <div class="stat"><div class="label">📦 DEPÓSITOS</div><div class="value" id="countStat">0</div><div class="hint">Aportes registrados</div></div>
+  </section>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head"><div><h3 id="formTitle">＋ Registrar ahorro</h3><p>Guarda cada aporte que hagas.</p></div><span class="pill">USD</span></div>
+      <form id="entryForm">
+        <div class="field"><label for="amount">CANTIDAD (USD) *</label><input id="amount" type="number" min="0.01" max="1000000" step="0.01" placeholder="Ej. 25.00" required></div>
+        <div class="two">
+          <div class="field"><label for="date">FECHA *</label><input id="date" type="date" required></div>
+          <div class="field"><label for="description">CONCEPTO</label><input id="description" maxlength="45" placeholder="Ahorro semanal"></div>
+        </div>
+        <div class="field"><label for="note">NOTA (OPCIONAL)</label><textarea id="note" maxlength="300" placeholder="¿De dónde vino este ahorro? ¿Algún detalle que quieras recordar?"></textarea></div>
+        <div class="actions"><button class="primary" id="saveBtn" type="submit">＋ Guardar depósito</button><button class="secondary hidden" id="cancelEdit" type="button">Cancelar edición</button></div>
+        <p class="tiny">Tus datos se guardan automáticamente en este navegador.</p>
+      </form>
+      <div style="height:1px;background:var(--line);margin:20px 0"></div>
+      <div class="panel-head"><div><h3>📈 Tu avance</h3><p>Acumulado por mes.</p></div></div>
+      <div class="chart-wrap"><canvas id="chart" aria-label="Gráfico de ahorro acumulado por mes"></canvas></div>
+      <div class="chart-foot"><span>Acumulado (USD)</span><span id="chartCaption">Aún no hay depósitos</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h3>◷ Historial de depósitos</h3><p id="historySubtitle">Tus movimientos aparecerán aquí.</p></div></div>
+      <div class="history-tools"><input class="search" id="search" type="search" placeholder="Buscar concepto o nota…"><button class="secondary" id="clearSearch" type="button" title="Limpiar búsqueda">✕</button></div>
+      <div class="list" id="historyList"><div class="empty">Todavía no hay depósitos.<br>¡Registra el primero!</div></div>
+      <div style="height:1px;background:var(--line);margin:18px 0"></div>
+      <div class="panel-head"><div><h3>🗂️ Tus datos</h3><p>Haz una copia para mantener tu progreso seguro.</p></div></div>
+      <div class="actions">
+        <button class="secondary" id="exportBtn" type="button">↓ Exportar copia</button>
+        <label class="file-label" for="importFile">↑ Restaurar copia</label><input class="hidden" id="importFile" type="file" accept="application/json,.json">
+        <button class="secondary" id="csvBtn" type="button">▤ Descargar CSV</button>
+      </div>
+      <p class="tiny" style="margin-top:10px">La copia JSON permite restaurar tus registros en otro navegador o dispositivo. El CSV sirve para abrir el historial en una hoja de cálculo.</p>
+    </section>
+  </main>
+  <footer class="bottom"><span>PS5 SAVINGS · Hecho para alcanzar tu meta.</span><span>Almacenamiento local · Sin cuenta · Sin servidor</span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const STORAGE_KEY = "ps5Savings.v1";
+  const GOAL = 500;
+  const $ = id => document.getElementById(id);
+  let entries = [];
+  let editingId = null;
+  let toastTimer;
+
+  const money = value => new Intl.NumberFormat("en-US", {style:"currency",currency:"USD"}).format(value);
+  const today = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  };
+  const makeId = () => (crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+  function notify(message) {
+    $("toast").textContent = message;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2300);
+  }
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({version:1, goal:GOAL, entries})); }
+    catch (err) { notify("No se pudo guardar. Exporta una copia y libera espacio."); }
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data && Array.isArray(data.entries)) {
+        entries = data.entries.filter(e => e && typeof e.id === "string" && Number.isFinite(Number(e.amount)) && Number(e.amount) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(e.date))
+          .map(e => ({id:e.id, amount:Math.round(Number(e.amount)*100)/100, date:e.date, description:String(e.description||"Ahorro").slice(0,45), note:String(e.note||"").slice(0,300)}));
+      }
+    } catch { notify("No se pudo leer el historial guardado."); }
+  }
+  const sorted = () => [...entries].sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  const total = () => Math.round(entries.reduce((sum,e) => sum + e.amount, 0)*100)/100;
+
+  function render() {
+    const sum = total(), remaining = Math.max(0, GOAL-sum), pct = Math.min(100, sum/GOAL*100);
+    $("totalHero").textContent = money(sum);
+    $("goalHero").textContent = money(GOAL);
+    $("percentHero").textContent = `${pct.toFixed(1).replace(/\.0$/,"")}% completado`;
+    $("remainingHero").textContent = remaining === 0 ? "¡META ALCANZADA!" : `Faltan ${money(remaining)}`;
+    $("progressBar").style.width = `${pct}%`;
+    $("totalStat").textContent = money(sum);
+    $("remainingStat").textContent = money(remaining);
+    $("countStat").textContent = entries.length;
+    $("historySubtitle").textContent = `${entries.length} ${entries.length===1?"depósito registrado":"depósitos registrados"}`;
+    renderHistory();
+    drawChart();
+  }
+  function renderHistory() {
+    const query = $("search").value.trim().toLocaleLowerCase("es");
+    const filtered = sorted().filter(e => `${e.description} ${e.note} ${e.date}`.toLocaleLowerCase("es").includes(query));
+    const list = $("historyList");
+    if (!filtered.length) {
+      list.innerHTML = `<div class="empty">${entries.length ? "No hay resultados para esa búsqueda." : "Todavía no hay depósitos.<br>¡Registra el primero!"}</div>`;
+      return;
+    }
+    list.innerHTML = filtered.map(e => `
+      <article class="entry">
+        <div><div class="entry-title">${escapeHTML(e.description || "Ahorro")}</div>
+          <div class="entry-meta">${formatDate(e.date)}</div>
+          ${e.note ? `<div class="entry-note">${escapeHTML(e.note)}</div>` : ""}
+        </div>
+        <div><div class="entry-amount">+${money(e.amount)}</div>
+          <div class="entry-actions"><button class="secondary" data-edit="${escapeHTML(e.id)}" type="button">Editar</button><button class="danger" data-delete="${escapeHTML(e.id)}" type="button">Borrar</button></div>
+        </div>
+      </article>`).join("");
+  }
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function formatDate(iso) {
+    const [y,m,d] = iso.split("-").map(Number);
+    return new Intl.DateTimeFormat("es-SV",{day:"numeric",month:"short",year:"numeric"}).format(new Date(y,m-1,d));
+  }
+  function resetForm() {
+    editingId = null;
+    $("entryForm").reset();
+    $("date").value = today();
+    $("formTitle").textContent = "＋ Registrar ahorro";
+    $("saveBtn").textContent = "＋ Guardar depósito";
+    $("cancelEdit").classList.add("hidden");
+  }
+  $("entryForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const amount = Number($("amount").value);
+    const date = $("date").value;
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000 || !date) {
+      notify("Revisa la cantidad y la fecha."); return;
+    }
+    const record = {
+      id: editingId || makeId(),
+      amount: Math.round(amount*100)/100,
+      date,
+      description: $("description").value.trim() || "Ahorro",
+      note: $("note").value.trim()
+    };
+    if (editingId) {
+      entries = entries.map(e => e.id === editingId ? record : e);
+      notify("Depósito actualizado.");
+    } else {
+      entries.push(record);
+      notify("¡Depósito guardado! Buen trabajo.");
+    }
+    persist(); resetForm(); render();
+  });
+  $("cancelEdit").addEventListener("click", resetForm);
+  $("historyList").addEventListener("click", event => {
+    const editButton = event.target.closest("[data-edit]");
+    const deleteButton = event.target.closest("[data-delete]");
+    if (editButton) {
+      const e = entries.find(item => item.id === editButton.dataset.edit);
+      if (!e) return;
+      editingId = e.id;
+      $("amount").value = e.amount.toFixed(2);
+      $("date").value = e.date;
+      $("description").value = e.description;
+      $("note").value = e.note;
+      $("formTitle").textContent = "✎ Editar depósito";
+      $("saveBtn").textContent = "Guardar cambios";
+      $("cancelEdit").classList.remove("hidden");
+      $("amount").focus();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    if (deleteButton) {
+      const e = entries.find(item => item.id === deleteButton.dataset.delete);
+      if (!e) return;
+      if (!confirm(`¿Borrar el depósito de ${money(e.amount)} del ${formatDate(e.date)}?`)) return;
+      entries = entries.filter(item => item.id !== e.id);
+      if (editingId === e.id) resetForm();
+      persist(); render(); notify("Depósito eliminado.");
+    }
+  });
+  $("search").addEventListener("input", renderHistory);
+  $("clearSearch").addEventListener("click", () => { $("search").value=""; renderHistory(); $("search").focus(); });
+
+  function drawChart() {
+    const canvas = $("chart"), rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    const w = Math.max(280, rect.width), h = Math.max(170, rect.height);
+    canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+    const ctx = canvas.getContext("2d"); ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    if (!entries.length) { ctx.fillStyle="#8191aa";ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillText("Registra depósitos para ver tu progreso",w/2,h/2);$("chartCaption").textContent="Aún no hay depósitos";return; }
+    const byMonth = new Map();
+    [...entries].sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
+      const key=e.date.slice(0,7); byMonth.set(key,(byMonth.get(key)||0)+e.amount);
+    });
+    const points=[];let cumulative=0;
+    [...byMonth.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([month,value])=>{cumulative+=value;points.push({month,value:cumulative});});
+    const shown=points.slice(-7), max=Math.max(GOAL,...shown.map(p=>p.value))*1.08;
+    const pad={l:12,r:12,t:15,b:30}, cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+    ctx.strokeStyle="#263650";ctx.lineWidth=1;ctx.fillStyle="#8292aa";ctx.font="10px system-ui";ctx.textAlign="left";
+    for(let i=0;i<4;i++){const y=pad.t+ch*i/3;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(money(max*(1-i/3)).replace(".00",""),pad.l+3,y-4);}
+    const coords=shown.map((p,i)=>({x:pad.l+(shown.length===1?cw/2:i*cw/(shown.length-1)),y:pad.t+ch-(p.value/max)*ch}));
+    const gradient=ctx.createLinearGradient(0,pad.t,0,h-pad.b);gradient.addColorStop(0,"#48e0d044");gradient.addColorStop(1,"#48e0d000");
+    ctx.beginPath();coords.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.lineTo(coords[coords.length-1].x,h-pad.b);ctx.lineTo(coords[0].x,h-pad.b);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();
+    ctx.beginPath();coords.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle="#48e0d0";ctx.lineWidth=3;ctx.lineJoin="round";ctx.stroke();
+    coords.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fillStyle="#48e0d0";ctx.fill();ctx.strokeStyle="#102033";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#9fb0c8";ctx.font="10px system-ui";ctx.textAlign=i===0?"left":i===coords.length-1?"right":"center";ctx.fillText(monthLabel(shown[i].month),p.x,h-8);});
+    $("chartCaption").textContent=`${shown.length} ${shown.length===1?"mes":"meses"} · acumulado ${money(total())}`;
+  }
+  function monthLabel(key) { const [y,m]=key.split("-").map(Number);return new Intl.DateTimeFormat("es-SV",{month:"short",year:"2-digit"}).format(new Date(y,m-1,1)); }
+  window.addEventListener("resize",drawChart);
+
+  $("exportBtn").addEventListener("click",()=>{
+    const backup={app:"PS5 Savings",version:1,exportedAt:new Date().toISOString(),goal:GOAL,entries};
+    downloadFile(`ps5-savings-backup-${today()}.json`,JSON.stringify(backup,null,2),"application/json");
+    notify("Copia de seguridad descargada.");
+  });
+  $("importFile").addEventListener("change",async event=>{
+    const file=event.target.files[0];if(!file)return;
+    try{
+      const data=JSON.parse(await file.text());
+      if(!data || !Array.isArray(data.entries))throw new Error("Formato inválido");
+      const restored=data.entries.map(e=>{
+        if(!e || !Number.isFinite(Number(e.amount)) || Number(e.amount)<=0 || !/^\d{4}-\d{2}-\d{2}$/.test(e.date))throw new Error("Registro inválido");
+        return {id:typeof e.id==="string"?e.id:makeId(),amount:Math.round(Number(e.amount)*100)/100,date:e.date,description:String(e.description||"Ahorro").slice(0,45),note:String(e.note||"").slice(0,300)};
+      });
+      if(!confirm(`Se van a reemplazar tus ${entries.length} registros actuales por ${restored.length} registros de la copia. ¿Continuar?`))return;
+      entries=restored;persist();resetForm();render();notify("Copia restaurada correctamente.");
+    }catch(err){alert("No se pudo restaurar la copia. Verifica que sea un archivo JSON de PS5 Savings.");}
+    finally{event.target.value="";}
+  });
+  $("csvBtn").addEventListener("click",()=>{
+    const rows=[["Fecha","Concepto","Cantidad USD","Nota"],...sorted().map(e=>[e.date,e.description,e.amount.toFixed(2),e.note])];
+    const csv="\uFEFF"+rows.map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+    downloadFile(`ps5-savings-historial-${today()}.csv`,csv,"text/csv;charset=utf-8");
+    notify("Historial CSV descargado.");
+  });
+  function downloadFile(name,content,type){
+    const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  }
+
+  $("date").value=today();
+  load();
+  render();
+})();
+</script>
+<script>
+  // Registro PWA: permite instalar y usar la app sin conexión tras la primera visita.
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+  </script>
+</body>
+</html>

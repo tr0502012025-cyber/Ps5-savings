@@ -1,0 +1,20 @@
+PS5 SAVINGS 2.0 — versión instalable (PWA)
+
+CONTENIDO
+- index.html: aplicación completa.
+- manifest.webmanifest: nombre, icono y configuración de instalación.
+- sw.js: caché para abrir la aplicación sin conexión.
+- icons/: iconos para Android.
+
+IMPORTANTE
+Para instalarla como aplicación y habilitar el funcionamiento sin conexión,
+estos archivos deben publicarse en una dirección HTTPS. Abrir index.html
+directamente desde el visor de archivos no activa la instalación PWA ni el
+service worker.
+
+Los ahorros se guardan en localStorage del navegador y del sitio publicado.
+Usa siempre el mismo navegador y la misma dirección web. No borres los datos
+del sitio. Exporta periódicamente una copia JSON desde la propia aplicación.
+
+La copia JSON es importante: localStorage no sincroniza automáticamente entre
+teléfonos ni entre navegadores.
