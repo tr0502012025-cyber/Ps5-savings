@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#090d18">
 <meta name="description" content="Lleva el control de tu ahorro para tu PlayStation 5.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>PS5 Savings — Mi objetivo</title>
 <style>
 :root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#263650;--muted:#91a0b8;--text:#f4f7ff;--blue:#4b8dff;--cyan:#48e0d0;--green:#42d69a;--red:#ff6b7a;--shadow:0 18px 50px #0005}
@@ -30,8 +30,8 @@ button,.file-label{border:0;border-radius:11px;padding:11px 14px;font:700 13px i
   </header>
 
   <section class="hero">
-    <div class="hero-kicker">TU PRÓXIMA GRAN PARTIDA COMIENZA AQUÍ</div>
-    <h2>El camino hacia tu <span>PlayStation 5</span></h2>
+    <div class="hero-kicker">PLAN PS5</div>
+    <h2>El camino hacia mi <span>PlayStation 5</span></h2>
     <div class="hero-grid">
       <div><div class="big-amount" id="totalHero">$0.00</div><div class="sub">Ahorrado hasta ahora</div></div>
       <div class="goal-box"><span class="sub">META TOTAL</span><strong id="goalHero">$500.00</strong><span class="sub" id="percentHero">0% completado</span></div>
@@ -57,29 +57,29 @@ button,.file-label{border:0;border-radius:11px;padding:11px 14px;font:700 13px i
         </div>
         <div class="field"><label for="note">NOTA (OPCIONAL)</label><textarea id="note" maxlength="300" placeholder="¿De dónde vino este ahorro? ¿Algún detalle que quieras recordar?"></textarea></div>
         <div class="actions"><button class="primary" id="saveBtn" type="submit">＋ Guardar depósito</button><button class="secondary hidden" id="cancelEdit" type="button">Cancelar edición</button></div>
-        <p class="tiny">Tus datos se guardan automáticamente en este navegador.</p>
+        <p class="tiny">Los datos se guardan automáticamente en este navegador.</p>
       </form>
       <div style="height:1px;background:var(--line);margin:20px 0"></div>
-      <div class="panel-head"><div><h3>📈 Tu avance</h3><p>Acumulado por mes.</p></div></div>
+      <div class="panel-head"><div><h3>📈 Mi avance</h3><p>Acumulado por mes.</p></div></div>
       <div class="chart-wrap"><canvas id="chart" aria-label="Gráfico de ahorro acumulado por mes"></canvas></div>
-      <div class="chart-foot"><span>Acumulado (USD)</span><span id="chartCaption">Aún no hay depósitos</span></div>
+      <div class="chart-foot"><span>Acumulado (USD)</span><span id="chartCaption">Aún no hay depósitos :(</span></div>
     </section>
 
     <section class="panel">
-      <div class="panel-head"><div><h3>◷ Historial de depósitos</h3><p id="historySubtitle">Tus movimientos aparecerán aquí.</p></div></div>
+      <div class="panel-head"><div><h3>◷ Historial de depósitos</h3><p id="historySubtitle">Mis movimientos aparecerán aquí.</p></div></div>
       <div class="history-tools"><input class="search" id="search" type="search" placeholder="Buscar concepto o nota…"><button class="secondary" id="clearSearch" type="button" title="Limpiar búsqueda">✕</button></div>
-      <div class="list" id="historyList"><div class="empty">Todavía no hay depósitos.<br>¡Registra el primero!</div></div>
+      <div class="list" id="historyList"><div class="empty">Todavía no hay depósitos 😿.<br>¡Registra el primero 🤑!</div></div>
       <div style="height:1px;background:var(--line);margin:18px 0"></div>
-      <div class="panel-head"><div><h3>🗂️ Tus datos</h3><p>Haz una copia para mantener tu progreso seguro.</p></div></div>
+      <div class="panel-head"><div><h3>🗂️ Mis datos</h3><p>Copia para mantener el proceso seguro.</p></div></div>
       <div class="actions">
         <button class="secondary" id="exportBtn" type="button">↓ Exportar copia</button>
         <label class="file-label" for="importFile">↑ Restaurar copia</label><input class="hidden" id="importFile" type="file" accept="application/json,.json">
         <button class="secondary" id="csvBtn" type="button">▤ Descargar CSV</button>
       </div>
-      <p class="tiny" style="margin-top:10px">La copia JSON permite restaurar tus registros en otro navegador o dispositivo. El CSV sirve para abrir el historial en una hoja de cálculo.</p>
+      <p class="tiny" style="margin-top:10px">La copia JSON permite restaurar los registros en otro navegador o dispositivo. El CSV sirve para abrir el historial en una hoja de cálculo.</p>
     </section>
   </main>
-  <footer class="bottom"><span>PS5 SAVINGS · Hecho para alcanzar tu meta.</span><span>Almacenamiento local · Sin cuenta · Sin servidor</span></footer>
+  <footer class="bottom"><span>PS5 SAVINGS · Hecho para alcanzar mi meta.</span><span>Almacenamiento local · Sin cuenta · Sin servidor</span></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -129,12 +129,12 @@ button,.file-label{border:0;border-radius:11px;padding:11px 14px;font:700 13px i
     $("totalHero").textContent = money(sum);
     $("goalHero").textContent = money(GOAL);
     $("percentHero").textContent = `${pct.toFixed(1).replace(/\.0$/,"")}% completado`;
-    $("remainingHero").textContent = remaining === 0 ? "¡META ALCANZADA!" : `Faltan ${money(remaining)}`;
+    $("remainingHero").textContent = remaining === 0 ? "¡META ALCANZADA 🎉!" : `Faltan ${money(remaining)}`;
     $("progressBar").style.width = `${pct}%`;
     $("totalStat").textContent = money(sum);
     $("remainingStat").textContent = money(remaining);
     $("countStat").textContent = entries.length;
-    $("historySubtitle").textContent = `${entries.length} ${entries.length===1?"depósito registrado":"depósitos registrados"}`;
+    $("historySubtitle").textContent = `${entries.length} ${entries.length===1?"depósito registrado 🤑":"depósitos registrados 🤑"}`;
     renderHistory();
     drawChart();
   }
@@ -143,7 +143,7 @@ button,.file-label{border:0;border-radius:11px;padding:11px 14px;font:700 13px i
     const filtered = sorted().filter(e => `${e.description} ${e.note} ${e.date}`.toLocaleLowerCase("es").includes(query));
     const list = $("historyList");
     if (!filtered.length) {
-      list.innerHTML = `<div class="empty">${entries.length ? "No hay resultados para esa búsqueda." : "Todavía no hay depósitos.<br>¡Registra el primero!"}</div>`;
+      list.innerHTML = `<div class="empty">${entries.length ? "No hay resultados para esa búsqueda." : "Todavía no hay depósitos ⚰️.<br>¡Registrá el primero 💸!"}</div>`;
       return;
     }
     list.innerHTML = filtered.map(e => `
@@ -191,7 +191,7 @@ button,.file-label{border:0;border-radius:11px;padding:11px 14px;font:700 13px i
       notify("Depósito actualizado.");
     } else {
       entries.push(record);
-      notify("¡Depósito guardado! Buen trabajo.");
+      notify("¡Depósito guardado! sigamos así 💸.");
     }
     persist(); resetForm(); render();
   });
